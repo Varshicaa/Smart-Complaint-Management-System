@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>Complaint Management System</h2>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <div class="dashboard-container">
+        <h1>Welcome, Admin {{ session['name'] }}!</h1>
+        <p>Monitor and manage all complaints.</p>
+        <a href="{{ url_for('create_staff') }}">Create Staff Account</a>
+
+        <div class="dashboard-actions">
+            <div class="action-card">
+                <h3>Total Complaints</h3>
+                <h2>{{ total_complaints }}</h2>
+            </div>
+
+            <div class="action-card">
+                <h3>Pending Complaints</h3>
+                <h2>{{ pending_complaints }}</h2>
+            </div>
+
+            <div class="action-card">
+                <h3>Resolved Complaints</h3>
+                <h2>{{ resolved_complaints }}</h2>
+            </div>
+
+            <div class="action-card">
+                <h3>Escalated Complaints</h3>
+                <h2>{{ escalated_complaints }}</h2>
+            </div>
+        </div>
+
+        <h2>All Complaints</h2>
+
+        {% if complaints %}
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Assigned Staff</th>
+            </tr>
+
+            {% for complaint in complaints %}
+            <tr>
+                <td>{{ complaint.complaint_id }}</td>
+                <td>{{ complaint.title }}</td>
+                <td>{{ complaint.category }}</td>
+                <td>{{ complaint.priority }}</td>
+                <td>{{ complaint.status }}</td>
+                <td>{{ complaint.assigned_to or 'Not Assigned' }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>No complaints available.</p>
+        {% endif %}
+
+<hr>
+
+<h2>Escalated Complaints</h2>
+
+{% if escalations %}
+<table>
+    <tr>
+        <th>Escalation ID</th>
+        <th>Complaint ID</th>
+        <th>Complaint Title</th>
+        <th>Priority</th>
+        <th>Escalation Level</th>
+        <th>Reason</th>
+        <th>Assigned Staff</th>
+    </tr>
+
+    {% for escalation in escalations %}
+    <tr>
+        <td>{{ escalation.escalation_id }}</td>
+        <td>{{ escalation.complaint_id }}</td>
+        <td>{{ escalation.complaint.title }}</td>
+        <td>{{ escalation.complaint.priority }}</td>
+        <td>{{ escalation.escalation_level }}</td>
+        <td>{{ escalation.reason }}</td>
+        <td>
+            {{ escalation.complaint.assigned_to or 'Not Assigned' }}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+<p>No escalated complaints currently.</p>
+{% endif %}
+
+</div>
+<h2>Staff Management</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Staff ID</th>
+            <th>Staff Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Tasks Assigned</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for staff in staff_members %}
+        <tr>
+            <td>{{ staff.user_id }}</td>
+            <td>{{ staff.name }}</td>
+            <td>{{ staff.email }}</td>
+            <td>{{ staff.department or 'Not Specified' }}</td>
+            <td>{{ staff_task_counts[staff.user_id] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No staff members found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>Complaint Management System</h2>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <div class="dashboard-container">
+        <h1>Welcome, {{ session['name'] }}!</h1>
+        <p>Manage the complaints assigned to you.</p>
+
+        <h2>Assigned Complaints</h2>
+
+        {% if complaints %}
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for complaint in complaints %}
+            <tr>
+                <td>{{ complaint.complaint_id }}</td>
+                <td>{{ complaint.title }}</td>
+                <td>{{ complaint.category }}</td>
+                <td>{{ complaint.priority }}</td>
+                <td>{{ complaint.status }}</td>
+                <td>
+                    <a href="{{ url_for('update_complaint', complaint_id=complaint.complaint_id) }}">
+                        Update Status
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>No complaints assigned to you yet.</p>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

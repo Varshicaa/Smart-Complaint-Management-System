@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Staff Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="auth-container">
+        <h1>Create Staff Account</h1>
+        <p>Register a new staff member.</p>
+
+        <form method="POST" action="{{ url_for('create_staff') }}">
+
+            <label>Staff Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <label>Department</label>
+            <select name="department" required>
+                <option value="">Select Department</option>
+                <option value="IT Department">IT Department</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Administration">Administration</option>
+                <option value="Finance">Finance</option>
+                <option value="General Support">General Support</option>
+            </select>
+
+            <button type="submit">Create Staff Account</button>
+
+        </form>
+
+        <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>Complaint Management System</h2>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <div class="dashboard-container">
+        <h1>Welcome, {{ session['name'] }}!</h1>
+        <p>Manage and track your complaints from here.</p>
+
+        <div class="dashboard-actions">
+            <a href="{{ url_for('raise_complaint') }}" class="action-card">
+                <h3>Raise a Complaint</h3>
+                <p>Submit a new complaint.</p>
+            </a>
+
+            <a href="#my-complaints" class="action-card">
+                <h3>My Complaints</h3>
+                <p>View your complaint history and status.</p>
+            </a>
+        </div>
+
+        <h2 id="my-complaints">My Complaints</h2>
+
+        {% if complaints %}
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for complaint in complaints %}
+                <tr>
+                    <td>{{ complaint.complaint_id }}</td>
+                    <td>{{ complaint.title }}</td>
+                    <td>{{ complaint.category }}</td>
+                    <td>{{ complaint.priority }}</td>
+                    <td>{{ complaint.status }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>You haven't submitted any complaints yet.</p>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

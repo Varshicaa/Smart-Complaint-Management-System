@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raise a Complaint</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>Complaint Management System</h2>
+        <a href="{{ url_for('user_dashboard') }}">Back to Dashboard</a>
+    </nav>
+
+    <div class="auth-container">
+        <h1>Submit Your Complaint</h1>
+        <p>Provide the details below.</p>
+
+        <form method="POST" action="{{ url_for('raise_complaint') }}">
+
+            <label>Complaint Title</label>
+            <input type="text" name="title" placeholder="Enter complaint title" required>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Explain your complaint" required></textarea>
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option value="Technical">Technical</option>
+                <option value="Infrastructure">Infrastructure</option>
+                <option value="Administration">Administration</option>
+                <option value="Finance">Finance</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Priority</label>
+            <select name="priority" required>
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+            </select>
+
+            <button type="submit">Submit Complaint</button>
+
+        </form>
+    </div>
+
+</body>
+</html>
